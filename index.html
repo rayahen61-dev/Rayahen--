@@ -1,0 +1,898 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>محمصة رياحين - Rayahen Roastery</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+      font-family: 'Tajawal', sans-serif;
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #D4A574 0%, #8B6914 50%, #D4A574 100%);
+    }
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(139, 105, 20, 0.2);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #D4A574 0%, #B8860B 100%);
+      transition: all 0.3s ease;
+    }
+    .btn-gold:hover {
+      background: linear-gradient(135deg, #B8860B 0%, #8B6914 100%);
+      transform: scale(1.02);
+    }
+    .section-active {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    }
+    .nav-btn {
+      transition: all 0.3s ease;
+    }
+    .nav-btn:hover, .nav-btn.active {
+      background: linear-gradient(135deg, #D4A574 0%, #B8860B 100%);
+      color: #1a1a2e;
+    }
+    .cart-badge {
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    .fade-in {
+      animation: fadeIn 0.5s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .pattern-bg {
+      background-color: #1a1a2e;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D4A574' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+    }
+    .scrollbar-hide {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full pattern-bg text-white overflow-auto">
+  <div id="app" class="min-h-full flex flex-col"><!-- Header -->
+   <header class="sticky top-0 z-50 bg-gradient-to-r from-[#1a1a2e] via-[#16213e] to-[#1a1a2e] border-b border-[#D4A574]/30 shadow-lg">
+    <div class="container mx-auto px-4 py-3">
+     <div class="flex items-center justify-between"><!-- Search -->
+      <div class="flex items-center gap-2"><button onclick="toggleSearch()" class="p-2 rounded-full hover:bg-[#D4A574]/20 transition">
+        <svg class="w-6 h-6 text-[#D4A574]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg></button>
+      </div><!-- Logo -->
+      <div class="text-center">
+       <h1 id="store-name" class="text-2xl md:text-3xl font-bold gold-gradient bg-clip-text text-transparent">Rayahen Roastery</h1>
+       <p class="text-[#D4A574]/70 text-sm">محمصة رياحين</p>
+      </div><!-- Cart --> <button onclick="toggleCart()" class="relative p-2 rounded-full hover:bg-[#D4A574]/20 transition">
+       <svg class="w-7 h-7 text-[#D4A574]" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+       </svg><span id="cart-count" class="cart-badge absolute -top-1 -right-1 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold hidden">0</span> </button>
+     </div><!-- Search Bar -->
+     <div id="search-bar" class="hidden mt-3 transition-all"><input type="text" id="search-input" oninput="handleSearch(this.value)" placeholder="ابحث عن منتج..." class="w-full px-4 py-2 rounded-lg bg-[#16213e] border border-[#D4A574]/30 text-white placeholder-gray-400 focus:outline-none focus:border-[#D4A574]">
+     </div>
+    </div>
+   </header><!-- Navigation -->
+   <nav class="sticky top-[72px] md:top-[80px] z-40 bg-[#16213e]/95 backdrop-blur border-b border-[#D4A574]/20">
+    <div class="container mx-auto px-2 py-2">
+     <div class="flex gap-2 overflow-x-auto scrollbar-hide pb-1"><button onclick="showSection('home')" class="nav-btn px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap border border-[#D4A574]/30 text-[#D4A574] active" data-section="home"> الرئيسية</button> <button onclick="showSection('premium-dates')" class="nav-btn px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap border border-[#D4A574]/30 text-[#D4A574]" data-section="premium-dates">🌴 التمور الفاخرة</button> <button onclick="showSection('date-boxes')" class="nav-btn px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap border border-[#D4A574]/30 text-[#D4A574]" data-section="date-boxes">📦 كراتين تمور</button> <button onclick="showSection('roasted-nuts')" class="nav-btn px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap border border-[#D4A574]/30 text-[#D4A574]" data-section="roasted-nuts">🥜 مكسرات محمصة</button> <button onclick="showSection('raw-nuts')" class="nav-btn px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap border border-[#D4A574]/30 text-[#D4A574]" data-section="raw-nuts">🌰 مكسرات نية</button> <button onclick="showSection('yamish')" class="nav-btn px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap border border-[#D4A574]/30 text-[#D4A574]" data-section="yamish">🍇 الياميش</button> <button onclick="showSection('about')" class="nav-btn px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap border border-[#D4A574]/30 text-[#D4A574]" data-section="about">ℹ️ من نحن</button> <button onclick="showSection('contact')" class="nav-btn px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap border border-[#D4A574]/30 text-[#D4A574]" data-section="contact">📞 تواصل معنا</button>
+     </div>
+    </div>
+   </nav><!-- Main Content -->
+   <main class="flex-1 container mx-auto px-4 py-6"><!-- Home Section -->
+    <section id="section-home" class="fade-in">
+     <div class="text-center mb-8">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4 gold-gradient bg-clip-text text-transparent">مرحباً بكم في محمصة رياحين</h2>
+      <p class="text-gray-300 text-lg">أجود أنواع التمور والمكسرات والياميش</p>
+     </div>
+     <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4"><button onclick="showSection('premium-dates')" class="card-hover bg-gradient-to-br from-[#16213e] to-[#1a1a2e] rounded-2xl p-6 border border-[#D4A574]/30 transition-all duration-300">
+       <div class="text-5xl mb-3">
+        🌴
+       </div><h3 class="font-bold text-[#D4A574]">التمور الفاخرة</h3><p class="text-gray-400 text-sm mt-1">أجود أنواع التمور</p></button> <button onclick="showSection('date-boxes')" class="card-hover bg-gradient-to-br from-[#16213e] to-[#1a1a2e] rounded-2xl p-6 border border-[#D4A574]/30 transition-all duration-300">
+       <div class="text-5xl mb-3">
+        📦
+       </div><h3 class="font-bold text-[#D4A574]">كراتين تمور</h3><p class="text-gray-400 text-sm mt-1">عبوات عائلية</p></button> <button onclick="showSection('roasted-nuts')" class="card-hover bg-gradient-to-br from-[#16213e] to-[#1a1a2e] rounded-2xl p-6 border border-[#D4A574]/30 transition-all duration-300">
+       <div class="text-5xl mb-3">
+        🥜
+       </div><h3 class="font-bold text-[#D4A574]">مكسرات محمصة</h3><p class="text-gray-400 text-sm mt-1">طازجة ومقرمشة</p></button> <button onclick="showSection('raw-nuts')" class="card-hover bg-gradient-to-br from-[#16213e] to-[#1a1a2e] rounded-2xl p-6 border border-[#D4A574]/30 transition-all duration-300">
+       <div class="text-5xl mb-3">
+        🌰
+       </div><h3 class="font-bold text-[#D4A574]">مكسرات نية</h3><p class="text-gray-400 text-sm mt-1">طبيعية 100%</p></button> <button onclick="showSection('yamish')" class="card-hover bg-gradient-to-br from-[#16213e] to-[#1a1a2e] rounded-2xl p-6 border border-[#D4A574]/30 transition-all duration-300 col-span-2 md:col-span-1">
+       <div class="text-5xl mb-3">
+        🍇
+       </div><h3 class="font-bold text-[#D4A574]">الياميش</h3><p class="text-gray-400 text-sm mt-1">فواكه مجففة</p></button>
+     </div>
+     <div class="mt-8 bg-gradient-to-r from-[#D4A574]/10 to-[#B8860B]/10 rounded-2xl p-6 border border-[#D4A574]/30">
+      <h3 class="text-xl font-bold text-[#D4A574] mb-3">🎁 عروض خاصة</h3>
+      <p class="text-gray-300">استمتع بأفضل المنتجات بأسعار مميزة - توصيل لجميع المناطق</p>
+     </div>
+    </section><!-- Premium Dates Section -->
+    <section id="section-premium-dates" class="hidden fade-in">
+     <div class="flex items-center gap-3 mb-6"><span class="text-4xl">🌴</span>
+      <div>
+       <h2 class="text-2xl font-bold text-[#D4A574]">التمور الفاخرة</h2>
+       <p class="text-gray-400 text-sm">الحد الأدنى للطلب: 100 جرام</p>
+      </div>
+     </div>
+     <div id="premium-dates-products" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+    </section><!-- Date Boxes Section -->
+    <section id="section-date-boxes" class="hidden fade-in">
+     <div class="flex items-center gap-3 mb-6"><span class="text-4xl">📦</span>
+      <div>
+       <h2 class="text-2xl font-bold text-[#D4A574]">كراتين تمور</h2>
+       <p class="text-gray-400 text-sm">الحد الأدنى للطلب: كرتونة واحدة</p>
+      </div>
+     </div>
+     <div id="date-boxes-products" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+    </section><!-- Roasted Nuts Section -->
+    <section id="section-roasted-nuts" class="hidden fade-in">
+     <div class="flex items-center gap-3 mb-6"><span class="text-4xl">🥜</span>
+      <div>
+       <h2 class="text-2xl font-bold text-[#D4A574]">مكسرات محمصة</h2>
+       <p class="text-gray-400 text-sm">الحد الأدنى للطلب: 100 جرام</p>
+      </div>
+     </div>
+     <div id="roasted-nuts-products" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+    </section><!-- Raw Nuts Section -->
+    <section id="section-raw-nuts" class="hidden fade-in">
+     <div class="flex items-center gap-3 mb-6"><span class="text-4xl">🌰</span>
+      <div>
+       <h2 class="text-2xl font-bold text-[#D4A574]">مكسرات نية</h2>
+       <p class="text-gray-400 text-sm">الحد الأدنى للطلب: 100 جرام</p>
+      </div>
+     </div>
+     <div id="raw-nuts-products" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+    </section>
+    <!-- Yamish Section -->
+    <section id="section-yamish" class="hidden fade-in">
+     <div class="flex items-center gap-3 mb-6"><span class="text-4xl">🍇</span>
+      <div>
+       <h2 class="text-2xl font-bold text-[#D4A574]">الياميش</h2>
+       <p class="text-gray-400 text-sm">فواكه مجففة ومنتجات رمضان</p>
+      </div>
+     </div>
+     <div id="yamish-products" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+    </section>
+    <!-- About Section -->
+    <section id="section-about" class="hidden fade-in">
+     <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-8"><span class="text-6xl">🏪</span>
+       <h2 class="text-3xl font-bold text-[#D4A574] mt-4">من نحن</h2>
+      </div>
+      <div class="bg-gradient-to-br from-[#16213e] to-[#1a1a2e] rounded-2xl p-8 border border-[#D4A574]/30">
+       <p class="text-gray-300 text-lg leading-relaxed mb-6">محمصة رياحين هي وجهتكم المثالية لأجود أنواع التمور والمكسرات والياميش. نحرص على تقديم منتجات طازجة بأعلى جودة وأفضل الأسعار.</p>
+       <p class="text-gray-300 text-lg leading-relaxed mb-6">نفتخر بخبرتنا الطويلة في مجال المكسرات والتمور، ونسعى دائماً لإرضاء عملائنا من خلال توفير تشكيلة واسعة من المنتجات الفاخرة.</p>
+       <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+        <div class="text-center p-4 bg-[#D4A574]/10 rounded-xl">
+         <div class="text-3xl mb-2">
+          ✨
+         </div>
+         <p class="text-[#D4A574] font-medium">جودة عالية</p>
+        </div>
+        <div class="text-center p-4 bg-[#D4A574]/10 rounded-xl">
+         <div class="text-3xl mb-2">
+          🚚
+         </div>
+         <p class="text-[#D4A574] font-medium">توصيل سريع</p>
+        </div>
+        <div class="text-center p-4 bg-[#D4A574]/10 rounded-xl">
+         <div class="text-3xl mb-2">
+          💰
+         </div>
+         <p class="text-[#D4A574] font-medium">أسعار منافسة</p>
+        </div>
+        <div class="text-center p-4 bg-[#D4A574]/10 rounded-xl">
+         <div class="text-3xl mb-2">
+          🌟
+         </div>
+         <p class="text-[#D4A574] font-medium">خدمة مميزة</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Contact Section -->
+    <section id="section-contact" class="hidden fade-in">
+     <div class="max-w-2xl mx-auto">
+      <div class="text-center mb-8"><span class="text-6xl">📞</span>
+       <h2 class="text-3xl font-bold text-[#D4A574] mt-4">تواصل معنا</h2>
+      </div>
+      <div class="space-y-4"><a id="phone-link-1" href="tel:01111209349" class="flex items-center gap-4 bg-gradient-to-br from-[#16213e] to-[#1a1a2e] rounded-xl p-5 border border-[#D4A574]/30 hover:border-[#D4A574] transition">
+        <div class="w-14 h-14 bg-green-500/20 rounded-full flex items-center justify-center">
+         <svg class="w-7 h-7 text-green-500" fill="currentColor" viewbox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+         </svg>
+        </div>
+        <div>
+         <p class="text-gray-400 text-sm">الهاتف الأول</p>
+         <p id="phone-display-1" class="text-[#D4A574] font-bold text-lg">اضغط للاتصال</p>
+        </div></a> <a id="phone-link-2" href="tel:01207772789" class="flex items-center gap-4 bg-gradient-to-br from-[#16213e] to-[#1a1a2e] rounded-xl p-5 border border-[#D4A574]/30 hover:border-[#D4A574] transition">
+        <div class="w-14 h-14 bg-green-500/20 rounded-full flex items-center justify-center">
+         <svg class="w-7 h-7 text-green-500" fill="currentColor" viewbox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+         </svg>
+        </div>
+        <div>
+         <p class="text-gray-400 text-sm">الهاتف الثاني</p>
+         <p id="phone-display-2" class="text-[#D4A574] font-bold text-lg">اضغط للاتصال</p>
+        </div></a> <a id="whatsapp-link" href="https://wa.me/201207772789" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 bg-gradient-to-br from-[#16213e] to-[#1a1a2e] rounded-xl p-5 border border-[#D4A574]/30 hover:border-[#D4A574] transition">
+        <div class="w-14 h-14 bg-green-500/20 rounded-full flex items-center justify-center">
+         <svg class="w-7 h-7 text-green-500" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+         </svg>
+        </div>
+        <div>
+         <p class="text-gray-400 text-sm">واتساب</p>
+         <p class="text-[#D4A574] font-bold text-lg">تواصل عبر واتساب</p>
+        </div></a> <a id="facebook-link" href="https://www.facebook.com/share/1akLAkHPU7/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 bg-gradient-to-br from-[#16213e] to-[#1a1a2e] rounded-xl p-5 border border-[#D4A574]/30 hover:border-[#D4A574] transition">
+        <div class="w-14 h-14 bg-blue-500/20 rounded-full flex items-center justify-center">
+         <svg class="w-7 h-7 text-blue-500" fill="currentColor" viewbox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+         </svg>
+        </div>
+        <div>
+         <p class="text-gray-400 text-sm">فيسبوك</p>
+         <p class="text-[#D4A574] font-bold text-lg">صفحتنا على فيسبوك</p>
+        </div></a> <a id="location-link" href="https://maps.app.goo.gl/okUn7kvoHEwZw9ZF6" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 bg-gradient-to-br from-[#16213e] to-[#1a1a2e] rounded-xl p-5 border border-[#D4A574]/30 hover:border-[#D4A574] transition">
+        <div class="w-14 h-14 bg-red-500/20 rounded-full flex items-center justify-center">
+         <svg class="w-7 h-7 text-red-500" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+         </svg>
+        </div>
+        <div>
+         <p class="text-gray-400 text-sm">الموقع</p>
+         <p class="text-[#D4A574] font-bold text-lg">6 أكتوبر-الحصري-مول زمزم</p>
+        </div></a>
+      </div>
+     </div>
+    </section>
+   </main><!-- Footer -->
+   <footer class="bg-[#16213e] border-t border-[#D4A574]/30 py-6 mt-auto">
+    <div class="container mx-auto px-4 text-center">
+     <p class="text-[#D4A574]">© 2026 محمصة رياحين - جميع الحقوق محفوظة</p>
+    </div>
+   </footer><!-- Cart Sidebar -->
+   <div id="cart-overlay" class="fixed inset-0 bg-black/60 z-50 hidden" onclick="toggleCart()"></div>
+   <div id="cart-sidebar" class="fixed top-0 left-0 h-full w-full max-w-md bg-[#1a1a2e] z-50 transform -translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-4 border-b border-[#D4A574]/30 flex items-center justify-between">
+     <h3 class="text-xl font-bold text-[#D4A574]">🛒 سلة التسوق</h3><button onclick="toggleCart()" class="p-2 hover:bg-[#D4A574]/20 rounded-full transition">
+      <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg></button>
+    </div>
+    <div id="cart-items" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+    <div class="p-4 border-t border-[#D4A574]/30">
+     <div class="flex justify-between items-center mb-4"><span class="text-gray-400">الإجمالي:</span> <span id="cart-total" class="text-2xl font-bold text-[#D4A574]">0 جنيه</span>
+     </div><button onclick="showCheckout()" id="checkout-btn" class="w-full btn-gold text-[#1a1a2e] font-bold py-3 rounded-xl disabled:opacity-50" disabled> إتمام الطلب </button>
+    </div>
+   </div><!-- Checkout Modal -->
+   <div id="checkout-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-[#1a1a2e] rounded-2xl w-full max-w-lg max-h-[90%] overflow-y-auto">
+     <div class="p-4 border-b border-[#D4A574]/30 flex items-center justify-between sticky top-0 bg-[#1a1a2e]">
+      <h3 class="text-xl font-bold text-[#D4A574]">📝 إتمام الطلب</h3><button onclick="closeCheckout()" class="p-2 hover:bg-[#D4A574]/20 rounded-full transition">
+       <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+       </svg></button>
+     </div>
+     <form id="checkout-form" class="p-4 space-y-4" onsubmit="handleCheckout(event)">
+      <div><label class="block text-[#D4A574] text-sm mb-1">الاسم *</label> <input type="text" id="customer-name" required class="w-full px-4 py-2 rounded-lg bg-[#16213e] border border-[#D4A574]/30 text-white focus:outline-none focus:border-[#D4A574]" placeholder="أدخل اسمك">
+      </div>
+      <div><label class="block text-[#D4A574] text-sm mb-1">رقم الهاتف *</label> <input type="tel" id="customer-phone" required class="w-full px-4 py-2 rounded-lg bg-[#16213e] border border-[#D4A574]/30 text-white focus:outline-none focus:border-[#D4A574]" placeholder="01xxxxxxxxx">
+      </div>
+      <div><label class="block text-[#D4A574] text-sm mb-1">نوع العقار</label> <select id="property-type" class="w-full px-4 py-2 rounded-lg bg-[#16213e] border border-[#D4A574]/30 text-white focus:outline-none focus:border-[#D4A574]"> <option value="">اختر نوع العقار</option> <option value="شقة">شقة</option> <option value="في��ا">فيلا</option> <option value="مك��ب">مكتب</option> <option value="محل">محل</option> <option value="أخرى">أخرى</option> </select>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+       <div><label class="block text-[#D4A574] text-sm mb-1">الحي</label> <input type="text" id="district" class="w-full px-4 py-2 rounded-lg bg-[#16213e] border border-[#D4A574]/30 text-white focus:outline-none focus:border-[#D4A574]" placeholder="الحي">
+       </div>
+       <div><label class="block text-[#D4A574] text-sm mb-1">المنطقة</label> <input type="text" id="area" class="w-full px-4 py-2 rounded-lg bg-[#16213e] border border-[#D4A574]/30 text-white focus:outline-none focus:border-[#D4A574]" placeholder="المنطقة">
+       </div>
+      </div>
+      <div><label class="block text-[#D4A574] text-sm mb-1">اسم الشا��ع</label> <input type="text" id="street" class="w-full px-4 py-2 rounded-lg bg-[#16213e] border border-[#D4A574]/30 text-white focus:outline-none focus:border-[#D4A574]" placeholder="اسم الشارع">
+      </div>
+      <div class="grid grid-cols-3 gap-3">
+       <div><label class="block text-[#D4A574] text-sm mb-1">رقم المبنى</label> <input type="text" id="building" class="w-full px-4 py-2 rounded-lg bg-[#16213e] border border-[#D4A574]/30 text-white focus:outline-none focus:border-[#D4A574]" placeholder="المبنى">
+       </div>
+       <div><label class="block text-[#D4A574] text-sm mb-1">الدور</label> <input type="text" id="floor" class="w-full px-4 py-2 rounded-lg bg-[#16213e] border border-[#D4A574]/30 text-white focus:outline-none focus:border-[#D4A574]" placeholder="الدور">
+       </div>
+       <div><label class="block text-[#D4A574] text-sm mb-1">رقم الشقة</label> <input type="text" id="apartment" class="w-full px-4 py-2 rounded-lg bg-[#16213e] border border-[#D4A574]/30 text-white focus:outline-none focus:border-[#D4A574]" placeholder="الشقة">
+       </div>
+      </div>
+      <div><label class="block text-[#D4A574] text-sm mb-2">طريقة الدفع *</label>
+       <div class="grid grid-cols-2 gap-3"><button type="button" onclick="selectPaymentMethod('Cash')" id="payment-Cash" class="payment-btn px-4 py-3 rounded-lg bg-[#16213e] border-2 border-[#D4A574]/30 text-white hover:border-[#D4A574] transition font-medium"> 💵 Cash </button> <button type="button" onclick="selectPaymentMethod('InstaPay')" id="payment-InstaPay" class="payment-btn px-4 py-3 rounded-lg bg-[#16213e] border-2 border-[#D4A574]/30 text-white hover:border-[#D4A574] transition font-medium"> 📱 InstaPay </button>
+       </div><input type="hidden" id="payment-method" required>
+      </div>
+      <div class="bg-[#16213e] rounded-xl p-4 border border-[#D4A574]/30">
+       <h4 class="text-[#D4A574] font-bold mb-3">📋 ملخص الطلب</h4>
+       <div id="order-summary" class="space-y-2 text-sm text-gray-300 max-h-40 overflow-y-auto"></div>
+       <div class="border-t border-[#D4A574]/30 mt-3 pt-3 flex justify-between items-center"><span class="text-gray-400">الإجمالي:</span> <span id="summary-total" class="text-xl font-bold text-[#D4A574]">0 جنيه</span>
+       </div>
+      </div><button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-xl transition flex items-center justify-center gap-2">
+       <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+       </svg> إرسال الطلب عبر واتساب </button>
+     </form>
+    </div>
+   </div>
+  </div>
+  <script>
+    // Products Data
+    const products = {
+      'premium-dates': [
+        { id: 'pd1', name: 'تمر عجوة المدينة', price: 630, unit: 'جرام', minQty: 100, emoji: '<img src="images (9).jpg" alt=" " >' },
+        { id: 'pd2', name: 'تمر مجدول', price: 450, unit: 'جرام', minQty: 100, emoji: '<img src="images (1).jpg" alt=" " >' },
+        { id: 'pd3', name: 'تمر مجدول إكسترا', price: 550, unit: 'جرام', minQty: 100, emoji: '<img src="images (34).jpg" alt=" " >' },
+        { id: 'pd4', name: 'تمر مجدول جامبو', price: 590, unit: 'جرام', minQty: 100, emoji: '<img src="images (33).jpg" alt=" " >' },
+        { id: 'pd5', name: 'تمر صفاوي', price: 420, unit: 'جرام', minQty: 100, emoji: '<img src="images (30).jpg" alt=" " >' },
+        { id: 'pd6', name: 'تمر سري', price: 180, unit: 'جرام', minQty: 100, emoji: '<img src="images (32).jpg" alt=" " >' },
+        { id: 'pd7', name: 'تمر خضري مبروم', price: 350, unit: 'جرام', minQty: 100, emoji: '<img src="images (35).png" alt=" " >' },
+        { id: 'pd8', name: 'تمر صقعي', price: 350, unit: 'جرام', minQty: 100, emoji: '<img src="images (31).jpg" alt=" " >' },
+        { id: 'pd9', name: 'تمر روتانا', price: 170, unit: 'جرام', minQty: 100, emoji: '<img src="images (36).jpg" alt=" " >' },
+        { id: 'pd10', name: 'تمر خضري', price: 200, unit: 'جرام', minQty: 100, emoji: '<img src="images (37).jpg" alt=" " >' },
+        { id: 'pd11', name: 'تمر نبتة علي', price: 170, unit: 'جرام', minQty: 100, emoji: '<img src="images (54).jpg" alt=" " >' },
+        { id: 'pd12', name: 'تمر سكري فتة', price: 280, unit: 'جرام', minQty: 100, emoji: '<img src="images (5).jpg" alt=" " >' }
+      ],
+      'date-boxes': [
+        { id: 'db1', name: 'تمر سكري مفتل', price: 650, unit: 'كرتونة 3 كيلو', minQty: 1, emoji: '<img src="images (60).png" alt=" " >' },
+        { id: 'db2', name: 'تمر خضري', price: 550, unit: 'كرتونة 3 كيلو', minQty: 1, emoji: '<img src="images (61).png" alt=" " >' },
+        { id: 'db3', name: 'تمر روتانا', price: 450, unit: 'كرتونة 3 كيلو', minQty: 1, emoji: '<img src="images (62).png" alt=" " >' },
+        { id: 'db4', name: 'تمر سكري', price: 520, unit: 'كرتونة 3 كيلو', minQty: 1, emoji: '<img src="images (63).png" alt=" " >' },
+        { id: 'db5', name: 'تمر صفاوي', price: 1100, unit: 'كرتونة 3 كيلو', minQty: 1, emoji: '<img src="images (64).png" alt=" " >' },
+        { id: 'db6', name: 'تمر عجوة المدينة', price: 1720, unit: 'كرتونة 3 كيلو', minQty: 1, emoji: '<img src="images (65).png" alt=" " >' },
+        { id: 'db7', name: 'تمر مجدول إكسترا', price: 2450, unit: 'كرتونة 5 كيلو', minQty: 1, emoji: '<img src="images (66).png" alt=" " >' },
+        { id: 'db8', name: 'تمر مجدول جامبو', price: 2770, unit: 'كرتونة 3 كيلو', minQty: 1, emoji: '<img src="images (67).png" alt=" " >' },
+        { id: 'db9', name: 'تين تركي', price: 2300, unit: 'كرتونة 2.5 كيلو', minQty: 1, emoji: '<img src="images (68).png" alt=" " >' }
+      ],
+      'roasted-nuts': [
+        { id: 'rn1', name: 'فستق محمص', price: 1100, unit: 'جرام', minQty: 100, emoji: '<img src="images (22).png" alt=" " >' },
+        { id: 'rn2', name: 'فستق محمص مالح', price: 1100, unit: 'جرام', minQty: 100, emoji: '<img src="images (24).jpg" alt=" " >' },
+        { id: 'rn3', name: 'بيكان محمص', price: 1750, unit: 'جرام', minQty: 100, emoji: '<img src="images (17).jpg" alt=" " >' },
+        { id: 'rn4', name: 'كاجو محمص', price: 980, unit: 'جرام', minQty: 100, emoji: '<img src="images (28).jpg" alt=" " >' },
+        { id: 'rn5', name: 'كاجو مدخن', price: 980, unit: 'جرام', minQty: 100, emoji: '<img src="images (73).png" alt=" " >' },
+        { id: 'rn6', name: 'كاجو جبنة', price: 980, unit: 'جرام', minQty: 100, emoji: '<img src="images (74).png" alt=" " >' },
+        { id: 'rn7', name: 'جوز محمص', price: 900, unit: 'جرام', minQty: 100, emoji: '<img src="images (16).jpg" alt=" " >' },
+        { id: 'rn8', name: 'لوز مالح', price: 900, unit: 'جرام', minQty: 100, emoji: '<img src="images (25).jpg" alt=" " >' },
+        { id: 'rn9', name: 'بندق محمص', price: 1600, unit: 'جرام', minQty: 100, emoji: '<img src="images (59).png" alt=" " >' },
+        { id: 'rn10', name: 'مكاديميا محمصة', price: 2000, unit: 'جرام', minQty: 100, emoji: '<img src="images (23).jpg" alt=" " >' },
+        { id: 'rn11', name: 'تشكيلة ��كسرات عادية', price: 1000, unit: 'جرام', minQty: 100, emoji: '<img src="images (69).png" alt=" " >', desc: 'كاجو ولوز وفستق' },
+        { id: 'rn12', name: 'تشكيلة مكسرات إكسترا', price: 1200, unit: 'جرام', minQty: 100, emoji: '<img src="images (70).png" alt=" " >', desc: 'كاجو ولوز وفستق وبيكان ومكاديميا' }
+      ],
+      'raw-nuts': [
+        { id: 'rwn1', name: 'فستق قلوب ني', price: 1800, unit: 'جرام', minQty: 100, emoji: '<img src="images (20).jpg" alt=" " >' },
+        { id: 'rwn2', name: 'كاجو ني', price: 760, unit: 'جرام', minQty: 100, emoji: '<img src="images (18).jpg" alt=" " >' },
+        { id: 'rwn3', name: 'لوز ني', price: 830, unit: 'جرام', minQty: 100, emoji: '<img src="images (26).jpg" alt=" " >' },
+        { id: 'rwn4', name: 'لوز صنوبري', price: 980, unit: 'جرام', minQty: 100, emoji: '<img src="images (51).jpg" alt=" " >' },
+        { id: 'rwn5', name: 'لوز مقشور أنصاف', price: 920, unit: 'جرام', minQty: 100, emoji: '<img src="images (19).jpg" alt=" " >' },
+        { id: 'rwn6', name: 'سوداني ني', price: 200, unit: 'جرام', minQty: 100, emoji: '<img src="images (23).png" alt=" " >' },
+        { id: 'rwn7', name: 'عين جمل', price: 800, unit: 'جرام', minQty: 100, emoji: '<img src="images (27).jpg" alt=" " >' },
+        { id: 'rwn8', name: 'بيكان ني', price: 1750, unit: 'جرام', minQty: 100, emoji: '<img src="images (53).jpg" alt=" " >' },
+        { id: 'rwn9', name: 'خلطة رياحين الصحية', price: 700, unit: 'جرام', minQty: 100, emoji: '<img src="images (58).png" alt=" " >', desc: 'مكسرات نية وفواكه مجففة' }
+      ],
+      'yamish': [
+        { id: 'y1', name: 'مشمش تركي', price: 990, unit: 'جرام', minQty: 100, emoji: '<img src="images.jpg" alt=" " >' },
+        { id: 'y2', name: 'مشمش سوري', price: 870, unit: 'جرام', minQty: 100, emoji: '<img src="images (44).jpg" alt=" " >' },
+        { id: 'y3', name: 'قمر الدين مبرومة', price: 425, unit: 'جرام', minQty: 100, emoji: '<img src="images (11).jpg" alt=" " >' },
+        { id: 'y4', name: 'قمر الدين مكعبات', price: 425, unit: 'وحدة', minQty: 1, emoji: '<img src="images (57).png" alt=" " >' },
+        { id: 'y5', name: 'جوز هند فيتنامي ناعم', price: 250, unit: 'جرام', minQty: 100, emoji: '<img src="images (38).jpg" alt=" " >' },
+        { id: 'y6', name: 'جوز هند إندونيسي خشن', price: 310, unit: 'جرام', minQty: 100, emoji: '<img src="images (3).jpg" alt=" " >' },
+        { id: 'y7', name: 'قراصيا مخلية', price: 450, unit: 'جرام', minQty: 100, emoji: '<img src="images (4).jpg" alt=" " >' },
+        { id: 'y8', name: 'قراصيا بنواة', price: 400, unit: 'جرام', minQty: 100, emoji: '<img src="images (29).jpg" alt=" " >' },
+        { id: 'y9', name: 'تين تركي فاخر', price: 990, unit: 'جرام', minQty: 100, emoji: '<img src="images (6).jpg" alt=" " >' },
+        { id: 'y10', name: 'تين حبل', price: 820, unit: 'جرام', minQty: 100, emoji: '<img src="images (56).jpg" alt=" " >' },
+        { id: 'y11', name: 'تين تركي عادي', price: 890, unit: 'جرام', minQty: 100, emoji: '<img src="images (55).jpg" alt=" " >' },
+        { id: 'y12', name: 'تين قرص السعيد', price: 158, unit: 'عبوة 300 جرام', minQty: 1, emoji: '<img src="images (39).jpg" alt=" " >' },
+        { id: 'y13', name: 'قمر الدين الحضارة', price: 110, unit: 'لفة', minQty: 1, emoji: '<img src="images (13).jpg" alt=" " >' },
+        { id: 'y14', name: 'قمر الدين النخيل', price: 140, unit: 'عبوة', minQty: 1, emoji: '<img src="images (46).jpg" alt=" " >' },
+        { id: 'y15', name: 'قمر الدين المتوكل', price: 75, unit: 'لفة', minQty: 1, emoji: '<img src="images (40).jpg" alt=" " >' },
+        { id: 'y16', name: 'قمر الدين الأحلام', price: 115, unit: 'لفة', minQty: 1, emoji: '<img src="images (45).jpg" alt=" " >' },
+        { id: 'y17', name: 'قمر الدين مكة', price: 95, unit: 'لفة', minQty: 1, emoji: '<img src="images (47).jpg" alt=" " >' },
+        { id: 'y18', name: 'كركديه أسواني', price: 360, unit: 'جرام', minQty: 100, emoji: '<img src="images (57).jpg" alt=" " >' },
+        { id: 'y19', name: 'زبيب أسود', price: 240, unit: 'جرام', minQty: 100, emoji: '<img src="images (14).jpg" alt=" " >' },
+        { id: 'y20', name: 'زبيب أحمر', price: 240, unit: 'جرام', minQty: 100, emoji: '<img src="images (43).jpg" alt=" " >' },
+        { id: 'y21', name: 'زبيب جولد', price: 325, unit: 'جرام', minQty: 100, emoji: '<img src="images (2).jpg" alt=" " >' },
+        { id: 'y22', name: 'عين جمل بقشرة', price: 400, unit: 'جرام', minQty: 100, emoji: '<img src="images (7).jpg" alt=" " >' },
+        { id: 'y23', name: 'تمر هندي النخيل', price: 60, unit: 'قطعة', minQty: 1, emoji: '<img src="images (12).jpg" alt=" " >' },
+        { id: 'y24', name: 'تمر هندي الإسراء', price: 60, unit: 'قطعة', minQty: 1, emoji: '<img src="images (48).jpg" alt=" " >' },
+        { id: 'y25', name: 'تمر هندي كاندي', price: 980, unit: 'عبوة', minQty: 1, emoji: '<img src="images (42).jpg" alt=" " >' },
+        { id: 'y26', name: 'سوبيا كاندي', price: 135, unit: 'عبوة', minQty: 1, emoji: '<img src="images (41).jpg" alt=" " >' },
+        { id: 'y27', name: 'سوبيا الرحماني', price: 88, unit: 'عبوة', minQty: 1, emoji: '<img src="images (10).jpg" alt=" " >' },
+        { id: 'y28', name: 'سوبيا عمان', price: 15, unit: 'ظرف', minQty: 1, emoji: '<img src="images (49).jpg" alt=" " >' }
+      ]
+    };
+
+    // Cart State
+    let cart = [];
+    let currentSection = 'home';
+
+    // Default Config
+    const defaultConfig = {
+      store_name: 'Rayahen Roastery',
+      phone_one: '',
+      phone_two: '',
+      whatsapp_number: '',
+      facebook_link: '',
+      location_link: '',
+      primary_color: '#D4A574',
+      background_color: '#1a1a2e',
+      text_color: '#ffffff',
+      accent_color: '#B8860B',
+      button_color: '#D4A574'
+    };
+
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          document.getElementById('store-name').textContent = config.store_name || defaultConfig.store_name;
+          
+          const phone1 = config.phone_one || '';
+          const phone2 = config.phone_two || '';
+          const whatsapp = config.whatsapp_number || '';
+          const facebook = config.facebook_link || '';
+          const location = config.location_link || '';
+          
+          document.getElementById('phone-link-1').href = phone1 ? `tel:${phone1}` : '01111209349';
+          document.getElementById('phone-display-1').textContent = phone1 || 'اضغط للاتصال';
+          
+          document.getElementById('phone-link-2').href = phone2 ? `tel:${phone2}` : '01207772789';
+          document.getElementById('phone-display-2').textContent = phone2 || 'اضغط للاتصال';
+          
+          document.getElementById('whatsapp-link').href = whatsapp ? `https://wa.me/${whatsapp}` : '01207772789';
+          document.getElementById('facebook-link').href = facebook || '#';
+          document.getElementById('location-link').href = location || '#';
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.primary_color || defaultConfig.primary_color,
+              set: (value) => { config.primary_color = value; window.elementSdk.setConfig({ primary_color: value }); }
+            },
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => { config.background_color = value; window.elementSdk.setConfig({ background_color: value }); }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => { config.text_color = value; window.elementSdk.setConfig({ text_color: value }); }
+            },
+            {
+              get: () => config.accent_color || defaultConfig.accent_color,
+              set: (value) => { config.accent_color = value; window.elementSdk.setConfig({ accent_color: value }); }
+            },
+            {
+              get: () => config.button_color || defaultConfig.button_color,
+              set: (value) => { config.button_color = value; window.elementSdk.setConfig({ button_color: value }); }
+            }
+          ],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['store_name', config.store_name || defaultConfig.store_name],
+          ['phone_one', config.phone_one || '01111209349'],
+          ['phone_two', config.phone_two || '01207772789'],
+          ['whatsapp_number', config.whatsapp_number || ''],
+          ['facebook_link', config.facebook_link || 'https://www.facebook.com/share/1akLAkHPU7/'],
+          ['location_link', config.location_link || '']
+        ])
+      });
+    }
+
+    // Render Products
+    function renderProducts(category) {
+      const container = document.getElementById(`${category}-products`);
+      if (!container) return;
+      
+      const categoryProducts = products[category] || [];
+      container.innerHTML = categoryProducts.map(product => `
+        <div class="card-hover bg-gradient-to-br from-[#16213e] to-[#1a1a2e] rounded-xl p-4 border border-[#D4A574]/30 transition-all duration-300">
+          <div class="text-4xl mb-3 text-center">${product.emoji}</div>
+          <h4 class="font-bold text-[#D4A574] text-center mb-1">${product.name}</h4>
+          ${product.desc ? `<p class="text-gray-400 text-xs text-center mb-2">${product.desc}</p>` : ''}
+          <p class="text-center text-white font-bold text-lg mb-1">${product.price} جنيه</p>
+          <p class="text-center text-gray-400 text-xs mb-3">${product.unit}</p>
+          
+          <div class="flex items-center justify-center gap-2 mb-3">
+            <button onclick="decreaseQty('${product.id}')" class="w-8 h-8 rounded-full bg-[#D4A574]/20 text-[#D4A574] font-bold hover:bg-[#D4A574]/40 transition">-</button>
+            <input type="number" id="qty-${product.id}" value="${product.minQty}" min="${product.minQty}" step="${product.minQty}" class="w-16 text-center bg-[#16213e] border border-[#D4A574]/30 rounded-lg text-white py-1">
+            <button onclick="increaseQty('${product.id}')" class="w-8 h-8 rounded-full bg-[#D4A574]/20 text-[#D4A574] font-bold hover:bg-[#D4A574]/40 transition">+</button>
+          </div>
+          
+          <button onclick="addToCart('${product.id}', '${category}')" class="w-full btn-gold text-[#1a1a2e] font-bold py-2 rounded-lg text-sm">
+            إضافة للسلة
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function increaseQty(productId) {
+      const input = document.getElementById(`qty-${productId}`);
+      const step = parseInt(input.step) || 1;
+      input.value = parseInt(input.value) + step;
+    }
+
+    function decreaseQty(productId) {
+      const input = document.getElementById(`qty-${productId}`);
+      const min = parseInt(input.min) || 1;
+      const step = parseInt(input.step) || 1;
+      const current = parseInt(input.value);
+      if (current > min) {
+        input.value = current - step;
+      }
+    }
+
+    function addToCart(productId, category) {
+      const product = products[category].find(p => p.id === productId);
+      if (!product) return;
+      
+      const qtyInput = document.getElementById(`qty-${productId}`);
+      const qty = parseInt(qtyInput.value);
+      
+      const existingItem = cart.find(item => item.id === productId);
+      if (existingItem) {
+        existingItem.qty += qty;
+      } else {
+        cart.push({ ...product, qty });
+      }
+      
+      updateCartUI();
+      showToast(`تم إضافة ${product.name} للسلة`);
+    }
+    
+    function calculateItemPrice(item) {
+      if (item.unit === 'جرام') {
+        // السعر المعروض هو سعر الكيلو، نحسب السعر حسب الجرامات
+        return (item.price * item.qty) / 1000;
+      } else {
+        // باقي المنتجات (كراتين، وحدات، إلخ) السعر للوحدة الواحدة
+        return item.price * item.qty;
+      }
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter(item => item.id !== productId);
+      updateCartUI();
+    }
+
+    function updateCartItemQty(productId, newQty) {
+      const item = cart.find(i => i.id === productId);
+      if (item) {
+        if (newQty >= item.minQty) {
+          item.qty = newQty;
+        } else {
+          item.qty = item.minQty;
+        }
+        updateCartUI();
+      }
+    }
+
+    function updateCartUI() {
+      const cartCount = document.getElementById('cart-count');
+      const cartItems = document.getElementById('cart-items');
+      const cartTotal = document.getElementById('cart-total');
+      const checkoutBtn = document.getElementById('checkout-btn');
+      
+      const totalItems = cart.reduce((sum, item) => sum + 1, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + calculateItemPrice(item), 0);
+      
+      if (totalItems > 0) {
+        cartCount.textContent = totalItems;
+        cartCount.classList.remove('hidden');
+        checkoutBtn.disabled = false;
+      } else {
+        cartCount.classList.add('hidden');
+        checkoutBtn.disabled = true;
+      }
+      
+      cartTotal.textContent = `${Math.round(totalPrice)} جنيه`;
+      
+      if (cart.length === 0) {
+        cartItems.innerHTML = '<p class="text-center text-gray-400 py-8">السلة فارغة</p>';
+      } else {
+        cartItems.innerHTML = cart.map(item => {
+          const itemTotal = calculateItemPrice(item);
+          return `
+            <div class="bg-[#16213e] rounded-lg p-3 border border-[#D4A574]/20">
+              <div class="flex justify-between items-start mb-2">
+                <div>
+                  <h4 class="font-bold text-[#D4A574]">${item.emoji} ${item.name}</h4>
+                  <p class="text-gray-400 text-sm">${item.price} جنيه / ${item.unit === 'جرام' ? 'كيلو' : item.unit}</p>
+                </div>
+                <button onclick="removeFromCart('${item.id}')" class="text-red-400 hover:text-red-300 p-1">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <button onclick="updateCartItemQty('${item.id}', ${item.qty - item.minQty})" class="w-6 h-6 rounded bg-[#D4A574]/20 text-[#D4A574] text-sm">-</button>
+                  <span class="text-white">${item.qty} ${item.unit === 'جرام' ? 'جم' : ''}</span>
+                  <button onclick="updateCartItemQty('${item.id}', ${item.qty + item.minQty})" class="w-6 h-6 rounded bg-[#D4A574]/20 text-[#D4A574] text-sm">+</button>
+                </div>
+                <span class="text-[#D4A574] font-bold">${Math.round(itemTotal)} جنيه</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function toggleCart() {
+      const overlay = document.getElementById('cart-overlay');
+      const sidebar = document.getElementById('cart-sidebar');
+      
+      if (sidebar.classList.contains('-translate-x-full')) {
+        overlay.classList.remove('hidden');
+        sidebar.classList.remove('-translate-x-full');
+      } else {
+        overlay.classList.add('hidden');
+        sidebar.classList.add('-translate-x-full');
+      }
+    }
+
+    function toggleSearch() {
+      const searchBar = document.getElementById('search-bar');
+      searchBar.classList.toggle('hidden');
+      if (!searchBar.classList.contains('hidden')) {
+        document.getElementById('search-input').focus();
+      }
+    }
+
+    function handleSearch(query) {
+      if (!query) {
+        // إذا كان البحث فارغ، نعرض القسم الحالي بالكامل
+        if (currentSection !== 'home' && currentSection !== 'about' && currentSection !== 'contact') {
+          renderProducts(currentSection);
+        }
+        return;
+      }
+      
+      query = query.toLowerCase();
+      let found = false;
+      let matchedCategory = null;
+      let matchedProducts = [];
+      
+      // نبحث في جميع الأقسام
+      for (const [category, items] of Object.entries(products)) {
+        const matches = items.filter(p => p.name.toLowerCase().includes(query));
+        if (matches.length > 0) {
+          matchedCategory = category;
+          matchedProducts = matches;
+          found = true;
+          break;
+        }
+      }
+      
+      if (found && matchedCategory) {
+        // نعرض القسم
+        showSection(matchedCategory);
+        
+        // نعرض فقط المنتجات المطابقة
+        const container = document.getElementById(`${matchedCategory}-products`);
+        if (container) {
+          container.innerHTML = matchedProducts.map(product => `
+            <div class="card-hover bg-gradient-to-br from-[#16213e] to-[#1a1a2e] rounded-xl p-4 border border-[#D4A574]/30 transition-all duration-300">
+              <div class="text-4xl mb-3 text-center">${product.emoji}</div>
+              <h4 class="font-bold text-[#D4A574] text-center mb-1">${product.name}</h4>
+              ${product.desc ? `<p class="text-gray-400 text-xs text-center mb-2">${product.desc}</p>` : ''}
+              <p class="text-center text-white font-bold text-lg mb-1">${product.price} جنيه</p>
+              <p class="text-center text-gray-400 text-xs mb-3">${product.unit}</p>
+              
+              <div class="flex items-center justify-center gap-2 mb-3">
+                <button onclick="decreaseQty('${product.id}')" class="w-8 h-8 rounded-full bg-[#D4A574]/20 text-[#D4A574] font-bold hover:bg-[#D4A574]/40 transition">-</button>
+                <input type="number" id="qty-${product.id}" value="${product.minQty}" min="${product.minQty}" step="${product.minQty}" class="w-16 text-center bg-[#16213e] border border-[#D4A574]/30 rounded-lg text-white py-1">
+                <button onclick="increaseQty('${product.id}')" class="w-8 h-8 rounded-full bg-[#D4A574]/20 text-[#D4A574] font-bold hover:bg-[#D4A574]/40 transition">+</button>
+              </div>
+              
+              <button onclick="addToCart('${product.id}', '${matchedCategory}')" class="w-full btn-gold text-[#1a1a2e] font-bold py-2 rounded-lg text-sm">
+                إضافة للسلة
+              </button>
+            </div>
+          `).join('');
+          
+          // نضيف رسالة توضيحية فوق النتائج
+          const section = document.getElementById(`section-${matchedCategory}`);
+          const existingAlert = section.querySelector('.search-alert');
+          if (existingAlert) existingAlert.remove();
+          
+          const alert = document.createElement('div');
+          alert.className = 'search-alert bg-[#D4A574]/10 border border-[#D4A574]/30 rounded-xl p-4 mb-4 flex items-center justify-between';
+          alert.innerHTML = `
+            <div class="flex items-center gap-3">
+              <svg class="w-5 h-5 text-[#D4A574]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+              <span class="text-[#D4A574]">نتائج البحث عن: "${query}" (${matchedProducts.length} منتج)</span>
+            </div>
+            <button onclick="clearSearch()" class="text-[#D4A574] hover:text-white transition text-sm">
+              ✕ إلغاء البحث
+            </button>
+          `;
+          
+          const categoryHeader = section.querySelector('div.flex.items-center.gap-3');
+          categoryHeader.parentNode.insertBefore(alert, categoryHeader.nextSibling);
+        }
+      } else {
+        showToast('لم يتم العثور على المنتج');
+      }
+    }
+    
+    function clearSearch() {
+      const searchInput = document.getElementById('search-input');
+      searchInput.value = '';
+      
+      // نعيد عرض جميع المنتجات في القسم الحالي
+      if (currentSection !== 'home' && currentSection !== 'about' && currentSection !== 'contact') {
+        renderProducts(currentSection);
+        
+        // نحذف رسالة البحث
+        const section = document.getElementById(`section-${currentSection}`);
+        const alert = section.querySelector('.search-alert');
+        if (alert) alert.remove();
+      }
+    }
+
+    function showSection(sectionId) {
+      // Hide all sections
+      document.querySelectorAll('main > section').forEach(s => {
+        s.classList.add('hidden');
+        s.classList.remove('fade-in');
+      });
+      
+      // Show selected section
+      const section = document.getElementById(`section-${sectionId}`);
+      if (section) {
+        section.classList.remove('hidden');
+        section.classList.add('fade-in');
+      }
+      
+      // Update nav buttons
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.dataset.section === sectionId) {
+          btn.classList.add('active');
+        }
+      });
+      
+      // Render products if needed
+      if (sectionId !== 'home' && sectionId !== 'about' && sectionId !== 'contact') {
+        renderProducts(sectionId);
+      }
+      
+      currentSection = sectionId;
+    }
+
+    function showCheckout() {
+      if (cart.length === 0) return;
+      
+      toggleCart();
+      
+      const modal = document.getElementById('checkout-modal');
+      const summaryContainer = document.getElementById('order-summary');
+      const summaryTotal = document.getElementById('summary-total');
+      
+      const totalPrice = cart.reduce((sum, item) => sum + calculateItemPrice(item), 0);
+      
+      summaryContainer.innerHTML = cart.map(item => {
+        const itemTotal = calculateItemPrice(item);
+        return `
+          <div class="flex justify-between">
+            <span>${item.name} × ${item.qty} ${item.unit === 'جرام' ? 'جم' : ''}</span>
+            <span>${Math.round(itemTotal)} جنيه</span>
+          </div>
+        `;
+      }).join('');
+      
+      summaryTotal.textContent = `${Math.round(totalPrice)} جنيه`;
+      
+      modal.classList.remove('hidden');
+    }
+
+    function closeCheckout() {
+      document.getElementById('checkout-modal').classList.add('hidden');
+    }
+
+    function selectPaymentMethod(method) {
+      document.querySelectorAll('.payment-btn').forEach(btn => {
+        btn.classList.remove('border-[#D4A574]', 'bg-[#D4A574]/20');
+        btn.classList.add('border-[#D4A574]/30');
+      });
+      
+      const selectedBtn = document.getElementById(`payment-${method}`);
+      selectedBtn.classList.remove('border-[#D4A574]/30');
+      selectedBtn.classList.add('border-[#D4A574]', 'bg-[#D4A574]/20');
+      
+      document.getElementById('payment-method').value = method;
+    }
+    
+    function selectPropertyType(type) {
+      document.querySelectorAll('.property-btn').forEach(btn => {
+        btn.classList.remove('border-[#D4A574]', 'bg-[#D4A574]/20');
+        btn.classList.add('border-[#D4A574]/30');
+      });
+      
+      const selectedBtn = document.getElementById(`property-${type}`);
+      selectedBtn.classList.remove('border-[#D4A574]/30');
+      selectedBtn.classList.add('border-[#D4A574]', 'bg-[#D4A574]/20');
+      
+      document.getElementById('property-type').value = type;
+    }
+
+    function handleCheckout(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('customer-name').value;
+      const phone = document.getElementById('customer-phone').value;
+      const propertyType = document.getElementById('property-type').value;
+      const district = document.getElementById('district').value;
+      const area = document.getElementById('area').value;
+      const street = document.getElementById('street').value;
+      const building = document.getElementById('building').value;
+      const floor = document.getElementById('floor').value;
+      const apartment = document.getElementById('apartment').value;
+      const paymentMethod = document.getElementById('payment-method').value;
+      
+      const totalPrice = cart.reduce((sum, item) => sum + calculateItemPrice(item), 0);
+      
+      let message = `🛒 *طلب جديد من محمصة رياحين*\n\n`;
+      message += `👤 *الاسم:* ${name}\n`;
+      message += `📱 *الهاتف:* ${phone}\n`;
+      
+      if (propertyType) message += `�� *نوع العقار:* ${propertyType}\n`;
+      if (district) message += `📍 *الحي:* ${district}\n`;
+      if (area) message += `🗺️ *المنطقة:* ${area}\n`;
+      if (street) message += `🛣️ *الشارع:* ${street}\n`;
+      if (building) message += `🏢 *المبنى:* ${building}\n`;
+      if (floor) message += `🔢 *الدور:* ${floor}\n`;
+      if (apartment) message += `���� *الشقة:* ${apartment}\n`;
+      
+      message += `💳 *طريقة الدفع:* ${paymentMethod}\n\n`;
+      message += `📋 *تفاصيل الطلب:*\n`;
+      message += `━━━━━━━━━━━━\n`;
+      
+      cart.forEach(item => {
+        const itemTotal = calculateItemPrice(item);
+        const pricePerUnit = item.unit === 'جرام' ? `${item.price} جنيه/كيلو` : `${item.price} جنيه/${item.unit}`;
+        message += `• ${item.name}\n`;
+        message += `  ${item.qty} ${item.unit === 'جرام' ? 'جم' : item.unit} × ${pricePerUnit} = ${Math.round(itemTotal)} جنيه\n`;
+      });
+      
+      message += `━━━━━━━━━━━━\n`;
+      message += `💰 *الإجمالي: ${Math.round(totalPrice)} جنيه*`;
+      
+      const whatsappNumber = window.elementSdk?.config?.whatsapp_number || '201207772789';
+      const encodedMessage = encodeURIComponent(message);
+      const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+      
+      window.open(whatsappUrl, '_blank');
+      
+      // Clear cart and close modal
+      cart = [];
+      updateCartUI();
+      closeCheckout();
+      document.getElementById('checkout-form').reset();
+      showToast('تم إرسال الطلب بنجاح!');
+    }
+
+    function showToast(message) {
+      const toast = document.createElement('div');
+      toast.className = 'fixed bottom-4 left-1/2 transform -translate-x-1/2 bg-green-600 text-white px-6 py-3 rounded-full shadow-lg z-50 fade-in';
+      toast.textContent = message;
+      document.body.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.remove();
+      }, 3000);
+    }
+
+    // Initialize
+    updateCartUI();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c6dcaf5442b11bc',t:'MTc2OTkxMDU3Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
